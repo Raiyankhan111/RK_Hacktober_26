@@ -15,7 +15,8 @@ import {
   ShoppingBag,
   TrendingUp,
   Wheat,
-  Shield
+  Shield,
+  Store
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -31,6 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
     { id: 'home', label: t.nav.home, icon: Sprout },
     { id: 'detect', label: t.nav.detect, icon: ScanLine, highlight: true },
     { id: 'marketplace', label: 'Medicines', icon: ShoppingBag },
+    { id: 'produce', label: 'Sell & Buy', icon: Store },
     { id: 'mandi', label: 'Mandi & MSP', icon: TrendingUp },
     { id: 'grain-quality', label: 'Grain AI', icon: Wheat },
     { id: 'guide', label: t.nav.guide, icon: BookOpen },

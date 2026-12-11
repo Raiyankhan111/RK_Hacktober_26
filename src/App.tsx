@@ -15,6 +15,7 @@ import { MedicineMarketplaceView } from './components/MedicineMarketplaceView';
 import { MandiDashboardView } from './components/MandiDashboardView';
 import { GrainQualityView } from './components/GrainQualityView';
 import { AdminDashboardView } from './components/AdminDashboardView';
+import { ProduceMarketplaceView } from './components/ProduceMarketplaceView';
 import { analyzeCropLeaf } from './services/aiInference';
 import { saveLocalScan } from './services/storageService';
 import { CropScanResult } from './types';
@@ -214,6 +215,9 @@ const MainApp: React.FC = () => {
 
         {/* Tab 12: Role-Based Admin Dashboard */}
         {currentTab === 'admin' && <AdminDashboardView />}
+
+        {/* Tab 13: Farmer Produce & Vegetables Selling Dashboard */}
+        {currentTab === 'produce' && <ProduceMarketplaceView />}
 
       </main>
 
