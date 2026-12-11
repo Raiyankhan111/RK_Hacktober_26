@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Store,
   Plus,
@@ -9,7 +9,10 @@ import {
   CheckCircle2,
   Upload,
   Tag,
+  TrendingUp,
 } from 'lucide-react';
+import { fetchMandiPrices } from '../services/mandiService';
+import { MandiPriceRecord } from '../types';
 
 export interface ProduceListing {
   id: string;
@@ -114,6 +117,20 @@ export const ProduceMarketplaceView: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [imageUrl, setImageUrl] = useState<string>('');
 
+  // Live Mandi Price Checker inside Marketing Area
+  const [mandiCheckGrain, setMandiCheckGrain] = useState('Wheat');
+  const [mandiCheckRecord, setMandiCheckRecord] = useState<MandiPriceRecord | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchMandiPrices({ grain: mandiCheckGrain }).then((res) => {
+      if (active) setMandiCheckRecord(res.records[0] || null);
+    });
+    return () => {
+      active = false;
+    };
+  }, [mandiCheckGrain]);
+
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -207,6 +224,38 @@ export const ProduceMarketplaceView: React.FC = () => {
           Your produce listing is now live on the Farmer Marketplace!
         </div>
       )}
+
+      {/* Live Mandi Price Checker Bar */}
+      <div className="rounded-2xl bg-white border border-stone-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-xl bg-forest-50 text-forest-700">
+            <TrendingUp className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="text-xs font-bold uppercase text-stone-500">
+              Live Mandi Price Check
+            </div>
+            <div className="text-sm font-semibold text-stone-900">
+              {mandiCheckRecord
+                ? `${mandiCheckRecord.market}: ₹${mandiCheckRecord.modalPricePerQuintal}/Quintal (₹${(
+                    mandiCheckRecord.modalPricePerQuintal / 100
+                  ).toFixed(2)}/kg) • ${mandiCheckRecord.isLive ? 'Live' : 'Verified Cache'}`
+                : 'Select a grain to check current mandi rate'}
+            </div>
+          </div>
+        </div>
+        <select
+          value={mandiCheckGrain}
+          onChange={(e) => setMandiCheckGrain(e.target.value)}
+          className="rounded-xl border border-stone-200 px-3 py-2 text-sm bg-white font-medium"
+        >
+          {['Wheat', 'Rice', 'Maize', 'Soybean', 'Gram'].map((g) => (
+            <option key={g} value={g}>
+              Check {g} Mandi Rate
+            </option>
+          ))}
+        </select>
+      </div>
 
       {/* Sell Form */}
       {showSellForm && (

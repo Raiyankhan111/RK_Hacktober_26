@@ -54,25 +54,24 @@ export async function fetchVerifiedMedicines(): Promise<{
   source: 'live_api' | 'manual_verified';
   lastSync: string;
 }> {
-  const apiUrl = import.meta.env.VITE_MEDICINE_API_URL;
-  if (apiUrl) {
-    try {
-      const res = await fetch(apiUrl, { signal: AbortSignal.timeout(5000) });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data?.products)) {
-          return {
-            products: data.products,
-            source: 'live_api',
-            lastSync: new Date().toISOString(),
-          };
-        }
+  // 1. Try server-side Vercel proxy /api/medicines first (keeps API keys secret)
+  try {
+    const res = await fetch('/api/medicines', { signal: AbortSignal.timeout(5000) });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.isLive && Array.isArray(data.products) && data.products.length > 0) {
+        return {
+          products: data.products,
+          source: 'live_api',
+          lastSync: new Date().toISOString(),
+        };
       }
-    } catch {
-      // Fall back cleanly to manually managed verified catalogue
     }
+  } catch {
+    // Fall back cleanly
   }
 
+  // 2. Fallback to manually managed verified catalogue
   return {
     products: getStoredMedicines(),
     source: 'manual_verified',

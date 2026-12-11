@@ -141,6 +141,45 @@ export const MedicineMarketplaceView: React.FC<MedicineMarketplaceViewProps> = (
         </div>
       </div>
 
+      {/* Separate Box: Pollinator-Safe / Harmless Bio-Pesticides & Certified Seeds */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 flex items-center justify-between gap-4">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+              Eco-Friendly & Harmless to Beneficial Insects
+            </div>
+            <p className="text-xs text-emerald-900/80 mt-0.5">
+              Pollinator-safe Neem & Bio-Pesticides that protect crops without harming honeybees.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setFilters({ ...filters, category: 'Bio-Pesticide' })}
+            className="shrink-0 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-semibold transition"
+          >
+            View Bio-Pesticides
+          </button>
+        </div>
+
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 flex items-center justify-between gap-4">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-amber-800">
+              Certified High-Yield Seeds
+            </div>
+            <p className="text-xs text-amber-900/80 mt-0.5">
+              NSC & IARI certified Wheat and Basmati Paddy seeds from verified suppliers.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setFilters({ ...filters, category: 'Seeds' })}
+            className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-700 text-white px-3.5 py-2 text-xs font-semibold transition"
+          >
+            View Seeds
+          </button>
+        </div>
+      </div>
+
       {/* Filters Bar */}
       <div className="rounded-2xl bg-white p-4 sm:p-5 border border-stone-200 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
@@ -208,7 +247,7 @@ export const MedicineMarketplaceView: React.FC<MedicineMarketplaceViewProps> = (
               onChange={(e) => setFilters({ ...filters, category: e.target.value })}
               className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm bg-white"
             >
-              {['All', 'Fungicide', 'Bactericide', 'Insecticide', 'Bio-Pesticide', 'Herbicide', 'Micronutrient'].map(
+              {['All', 'Seeds', 'Bio-Pesticide', 'Insecticide', 'Fungicide', 'Bactericide', 'Herbicide', 'Micronutrient'].map(
                 (cat) => (
                   <option key={cat} value={cat}>
                     {cat}

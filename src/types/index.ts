@@ -128,7 +128,8 @@ export type MedicineCategory =
   | 'Bactericide'
   | 'Herbicide'
   | 'Bio-Pesticide'
-  | 'Micronutrient';
+  | 'Micronutrient'
+  | 'Seeds';
 
 export interface MedicineSupplier {
   id: string;
