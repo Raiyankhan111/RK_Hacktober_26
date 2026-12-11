@@ -11,7 +11,11 @@ import {
   PhoneCall, 
   Menu, 
   X,
-  Sparkles
+  Sparkles,
+  ShoppingBag,
+  TrendingUp,
+  Wheat,
+  Shield
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -26,11 +30,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
   const navLinks = [
     { id: 'home', label: t.nav.home, icon: Sprout },
     { id: 'detect', label: t.nav.detect, icon: ScanLine, highlight: true },
+    { id: 'marketplace', label: 'Medicines', icon: ShoppingBag },
+    { id: 'mandi', label: 'Mandi & MSP', icon: TrendingUp },
+    { id: 'grain-quality', label: 'Grain AI', icon: Wheat },
     { id: 'guide', label: t.nav.guide, icon: BookOpen },
     { id: 'weather', label: t.nav.weather, icon: CloudSun },
     { id: 'history', label: t.nav.history, icon: History },
-    { id: 'about', label: t.nav.about, icon: Info },
-    { id: 'contact', label: t.nav.contact, icon: PhoneCall },
+    { id: 'admin', label: 'Admin', icon: Shield },
   ];
 
   const handleNavClick = (id: string) => {

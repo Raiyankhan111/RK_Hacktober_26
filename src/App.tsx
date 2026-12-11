@@ -11,6 +11,10 @@ import { ScanHistoryView } from './components/ScanHistoryView';
 import { AboutView } from './components/AboutView';
 import { ContactView } from './components/ContactView';
 import { PrivacyPolicyView } from './components/PrivacyPolicyView';
+import { MedicineMarketplaceView } from './components/MedicineMarketplaceView';
+import { MandiDashboardView } from './components/MandiDashboardView';
+import { GrainQualityView } from './components/GrainQualityView';
+import { AdminDashboardView } from './components/AdminDashboardView';
 import { analyzeCropLeaf } from './services/aiInference';
 import { saveLocalScan } from './services/storageService';
 import { CropScanResult } from './types';
@@ -193,6 +197,23 @@ const MainApp: React.FC = () => {
         {currentTab === 'privacy' && (
           <PrivacyPolicyView onBack={() => setCurrentTab('home')} />
         )}
+
+        {/* Tab 9: Verified Medicine Marketplace */}
+        {currentTab === 'marketplace' && (
+          <MedicineMarketplaceView
+            initialDiseaseFilter={analysisResult?.prediction}
+            initialCropFilter={analysisResult?.crop}
+          />
+        )}
+
+        {/* Tab 10: Real-Time Mandi Price & MSP Dashboard */}
+        {currentTab === 'mandi' && <MandiDashboardView />}
+
+        {/* Tab 11: Advanced AI Grain Quality Analysis */}
+        {currentTab === 'grain-quality' && <GrainQualityView />}
+
+        {/* Tab 12: Role-Based Admin Dashboard */}
+        {currentTab === 'admin' && <AdminDashboardView />}
 
       </main>
 
